@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.6",
-  "sha256": "ddfa1a6e69eb6eb00b504f8a0690f016d59c72b8ea40ab4f378b45a3dfb91ac4",
-  "notes": "Catálogo de 62 ejercicios por grupos musculares y generador automático de propuestas por objetivo, material y días disponibles."
+  "versionCode": 9,
+  "versionName": "1.7",
+  "sha256": "f8a31e381acf4157cdccb82b38fb10be8468b5d8b04b9f6ff51fea1d05122f09",
+  "notes": "Nueva Guía muscular: 62 fichas explicativas, búsquedas, grupos musculares y referencias visuales en fuentes externas."
 }
