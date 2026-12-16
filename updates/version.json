@@ -1,5 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "1.4",
-  "notes": "Creador de rutinas por objetivo, material y días disponibles. Biblioteca personal, categorías y favoritos. Convierte tus sesiones anteriores en rutinas reutilizables."
+  "versionCode": 7,
+  "versionName": "1.5",
+  "sha256": "13671d3e305a121b6c618b7c90274dd2fdb984e40ff1a5c875fe51e6ea72a82a",
+  "notes": "Instalador interno: descarga y verificación de la APK, comprobación del paquete, versión y firma, y confirmación de instalación en Android."
 }
