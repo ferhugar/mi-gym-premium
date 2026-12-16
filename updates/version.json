@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.7",
-  "sha256": "f8a31e381acf4157cdccb82b38fb10be8468b5d8b04b9f6ff51fea1d05122f09",
-  "notes": "Nueva Guía muscular: 62 fichas explicativas, búsquedas, grupos musculares y referencias visuales en fuentes externas."
+  "versionCode": 10,
+  "versionName": "1.8",
+  "sha256": "35c9e50ce267e7aa5c529ae1f8ad1cdf85d9daa10f563458a10febc0176db043",
+  "notes": "148 ejercicios: 86 nuevas fichas, 35 referencias visuales específicas, filtro por material en la guía muscular y catálogo ampliado en el generador."
 }
