@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.5",
-  "sha256": "13671d3e305a121b6c618b7c90274dd2fdb984e40ff1a5c875fe51e6ea72a82a",
-  "notes": "Instalador interno: descarga y verificación de la APK, comprobación del paquete, versión y firma, y confirmación de instalación en Android."
+  "versionCode": 8,
+  "versionName": "1.6",
+  "sha256": "ddfa1a6e69eb6eb00b504f8a0690f016d59c72b8ea40ab4f378b45a3dfb91ac4",
+  "notes": "Catálogo de 62 ejercicios por grupos musculares y generador automático de propuestas por objetivo, material y días disponibles."
 }
