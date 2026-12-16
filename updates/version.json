@@ -1,5 +1,5 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
-  "notes": "Avisos de actualización automáticos, comprobación manual y descarga de nuevas versiones."
+  "versionCode": 4,
+  "versionName": "1.3",
+  "notes": "Calendario mensual y semanal, búsqueda y filtros de historial y guardado automático de borradores."
 }
