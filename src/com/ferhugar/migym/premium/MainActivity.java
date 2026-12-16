@@ -81,7 +81,7 @@ public final class MainActivity extends Activity {
             }
         });
         web.loadUrl(HOME);
-        UpdateChecker.schedule(this);
+        web.post(()->{try{UpdateChecker.schedule(this);}catch(RuntimeException e){android.util.Log.w("MiGymUpdates","Background check not scheduled",e);}});
     }
     private void toast(String message){Toast.makeText(this,message,Toast.LENGTH_LONG).show();}
     private boolean launch(Intent i){try{startActivity(i);return true;}catch(Exception e){return false;}}
@@ -113,7 +113,7 @@ public final class MainActivity extends Activity {
     }
     private boolean isVersionNew(UpdateChecker.Release r){return r.code>UpdateChecker.installedVersion(this);}
     private void enableNotifications(){
-        UpdateChecker.schedule(this);
+        if(!UpdateChecker.schedule(this)){toast("Avisos en segundo plano no disponibles. Puedes buscar actualizaciones al abrir Mi Gym.");return;}
         if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},1003);
         }else if(!getSystemService(NotificationManager.class).areNotificationsEnabled()){
@@ -121,7 +121,7 @@ public final class MainActivity extends Activity {
             launch(i);
         }else toast("Avisos de actualización activados.");
     }
-    @Override protected void onResume(){super.onResume();checkUpdates(false);}
+    @Override protected void onResume(){super.onResume();try{checkUpdates(false);}catch(RuntimeException e){android.util.Log.w("MiGymUpdates","Foreground check unavailable",e);}}
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
         if(request==PICK){

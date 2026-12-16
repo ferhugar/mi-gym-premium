@@ -39,14 +39,20 @@ final class UpdateChecker {
             return new Release(code,v,notes,BASE+"Mi-Gym-Premium-Android-"+v+".apk");
         }finally{conn.disconnect();}
     }
-    static void schedule(Context c){
-        NotificationManager manager=c.getSystemService(NotificationManager.class);
-        if(manager!=null)manager.createNotificationChannel(new NotificationChannel(CHANNEL,"Actualizaciones de Mi Gym",NotificationManager.IMPORTANCE_DEFAULT));
-        JobScheduler scheduler=c.getSystemService(JobScheduler.class);
-        if(scheduler==null||scheduler.getPendingJob(JOB_ID)!=null)return;
-        JobInfo job=new JobInfo.Builder(JOB_ID,new ComponentName(c,UpdateJobService.class))
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).setPeriodic(6*60*60*1000L).build();
-        scheduler.schedule(job);
+    static boolean schedule(Context c){
+        try {
+            NotificationManager manager=c.getSystemService(NotificationManager.class);
+            if(manager!=null)manager.createNotificationChannel(new NotificationChannel(CHANNEL,"Actualizaciones de Mi Gym",NotificationManager.IMPORTANCE_DEFAULT));
+            JobScheduler scheduler=c.getSystemService(JobScheduler.class);
+            if(scheduler==null)return false;
+            if(scheduler.getPendingJob(JOB_ID)!=null)return true;
+            JobInfo job=new JobInfo.Builder(JOB_ID,new ComponentName(c,UpdateJobService.class))
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).setPeriodic(6*60*60*1000L).build();
+            return scheduler.schedule(job)==JobScheduler.RESULT_SUCCESS;
+        }catch(RuntimeException e){
+            android.util.Log.w("MiGymUpdates","Background scheduling unavailable",e);
+            return false; // Foreground and manual checks remain available.
+        }
     }
     static void notifyUpdate(Context c,Release r){
         if(r.code<=installedVersion(c))return;
