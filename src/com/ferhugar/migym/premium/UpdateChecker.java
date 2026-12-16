@@ -1,0 +1,64 @@
+package com.ferhugar.migym.premium;
+import android.app.*;
+import android.app.job.*;
+import android.content.*;
+import android.os.Build;
+import org.json.JSONObject;
+import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+
+final class UpdateChecker {
+    // Configured during deployment. All requests are restricted to the dedicated update feed.
+    static final String BASE="https://raw.githubusercontent.com/ferhugar/mi-gym-premium/main/updates/";
+    static final String CHANNEL="gym_updates";
+    static final int JOB_ID=211;
+    static final class Release {
+        final int code; final String version,notes,url;
+        Release(int c,String v,String n,String u){code=c;version=v;notes=n;url=u;}
+    }
+    static int installedVersion(Context c){
+        try{return c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionCode;}catch(Exception e){return 3;}
+    }
+    static Release fetch(Context context) throws Exception {
+        HttpURLConnection conn=(HttpURLConnection)new URL(BASE+"version.json").openConnection();
+        conn.setConnectTimeout(6000);conn.setReadTimeout(6000);conn.setUseCaches(false);
+        conn.setInstanceFollowRedirects(false);conn.setRequestProperty("Accept","application/json");
+        try{
+            if(conn.getResponseCode()!=200)throw new IOException("Feed unavailable");
+            ByteArrayOutputStream data=new ByteArrayOutputStream();
+            try(InputStream in=conn.getInputStream()){
+                byte[] buf=new byte[2048];int n;
+                while((n=in.read(buf))!=-1){if(data.size()+n>32768)throw new IOException("Feed too large");data.write(buf,0,n);}
+            }
+            JSONObject j=new JSONObject(data.toString(StandardCharsets.UTF_8.name()));
+            int code=j.getInt("versionCode");String v=j.getString("versionName");
+            if(code<=0||!v.matches("[0-9]+(\\.[0-9]+){1,2}"))throw new IOException("Invalid version");
+            String notes=j.optString("notes","Nueva versión disponible.");
+            if(notes.length()>4000)notes=notes.substring(0,4000);
+            return new Release(code,v,notes,BASE+"Mi-Gym-Premium-Android-"+v+".apk");
+        }finally{conn.disconnect();}
+    }
+    static void schedule(Context c){
+        NotificationManager manager=c.getSystemService(NotificationManager.class);
+        if(manager!=null)manager.createNotificationChannel(new NotificationChannel(CHANNEL,"Actualizaciones de Mi Gym",NotificationManager.IMPORTANCE_DEFAULT));
+        JobScheduler scheduler=c.getSystemService(JobScheduler.class);
+        if(scheduler==null||scheduler.getPendingJob(JOB_ID)!=null)return;
+        JobInfo job=new JobInfo.Builder(JOB_ID,new ComponentName(c,UpdateJobService.class))
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).setPeriodic(6*60*60*1000L).build();
+        scheduler.schedule(job);
+    }
+    static void notifyUpdate(Context c,Release r){
+        if(r.code<=installedVersion(c))return;
+        NotificationManager manager=c.getSystemService(NotificationManager.class);
+        if(manager==null||!manager.areNotificationsEnabled())return;
+        android.content.SharedPreferences prefs=c.getSharedPreferences("gym_updates",Context.MODE_PRIVATE);
+        if(prefs.getInt("notified_code",0)>=r.code)return;
+        Intent launch=new Intent(c,MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi=PendingIntent.getActivity(c,0,launch,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+        Notification n=new Notification.Builder(c,CHANNEL).setSmallIcon(android.R.drawable.stat_sys_download)
+                .setContentTitle("Mi Gym "+r.version+" disponible").setContentText("Abre Mi Gym para revisar y descargar la actualización.")
+                .setContentIntent(pi).setAutoCancel(true).build();
+        manager.notify(221,n);prefs.edit().putInt("notified_code",r.code).apply();
+    }
+}

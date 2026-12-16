@@ -1,0 +1,22 @@
+name: Build Mi Gym Android
+on:
+  push:
+    branches: [gym-android-build]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mi-gym-android-unsigned
+          path: |
+            build/aligned.apk
+            build/apksigner.jar
