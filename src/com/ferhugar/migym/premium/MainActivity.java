@@ -1,6 +1,7 @@
 package com.ferhugar.migym.premium;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -87,10 +88,71 @@ public final class MainActivity extends Activity {
     private boolean launch(Intent i){try{startActivity(i);return true;}catch(Exception e){return false;}}
     private void external(String url){ /* The local diary never opens arbitrary external URLs. */ }
     private boolean updateRunning=false;
+    private boolean installRunning=false,resumed=false,pendingPermission=false;
+    private File readyUpdate;
+    private java.util.concurrent.atomic.AtomicBoolean installCancel;
+    private ProgressDialog installProgress;
+    private void offerInstall(UpdateChecker.Release r){
+        if(!resumed||isFinishing()||isDestroyed())return;
+        new AlertDialog.Builder(this).setTitle("Mi Gym "+r.version+" disponible")
+            .setMessage(r.notes+"\n\nMi Gym preparará la actualización. Android pedirá tu confirmación para instalarla.")
+            .setNegativeButton("Más tarde",null)
+            .setPositiveButton("Instalar actualización",(d,w)->downloadAndInstall(r)).show();
+    }
+    private void downloadAndInstall(UpdateChecker.Release r){
+        if(installRunning){toast("Hay una actualización en preparación.");return;}
+        if(!isVersionNew(r))return;
+        installRunning=true;installCancel=new java.util.concurrent.atomic.AtomicBoolean(false);
+        final java.util.concurrent.atomic.AtomicBoolean cancelled=installCancel;
+        installProgress=new ProgressDialog(this);installProgress.setTitle("Preparando actualización");installProgress.setMessage("Descargando y verificando Mi Gym…");installProgress.setIndeterminate(true);
+        installProgress.setButton(android.content.DialogInterface.BUTTON_NEGATIVE,"Cancelar",(dialog,which)->cancelled.set(true));installProgress.setOnCancelListener(d->cancelled.set(true));installProgress.show();
+        final Context app=getApplicationContext();
+        new Thread(()->{
+            try{
+                File apk=UpdateInstaller.downloadVerified(app,r,cancelled);
+                runOnUiThread(()->{
+                    installRunning=false;dismissInstallProgress();
+                    if(cancelled.get()||isFinishing()||isDestroyed())return;
+                    readyUpdate=apk;
+                    if(resumed)try{openInstaller();}catch(RuntimeException e){readyUpdate=null;toast("No se pudo abrir el instalador de Android.");}
+                });
+            }catch(Exception e){
+                android.util.Log.w("MiGymUpdates","Update download or verification failed",e);
+                runOnUiThread(()->{installRunning=false;dismissInstallProgress();if(!cancelled.get()&&!isFinishing()&&!isDestroyed())toast("No se pudo preparar una actualización verificada. Inténtalo más tarde.");});
+            }
+        },"gym-install-preparation").start();
+    }
+    private void dismissInstallProgress(){if(installProgress!=null){try{installProgress.dismiss();}catch(RuntimeException ignored){}installProgress=null;}}
+    private void openInstaller(){
+        if(!resumed||readyUpdate==null||!readyUpdate.isFile()){readyUpdate=null;return;}
+        if(!getPackageManager().canRequestPackageInstalls()){
+            if(pendingPermission){pendingPermission=false;readyUpdate=null;toast("Android no ha autorizado la instalación.");return;}
+            new AlertDialog.Builder(this).setTitle("Confirmación de Android").setMessage("Android necesita que autorices a Mi Gym como origen de esta actualización. Si no está permitido, no se instalará nada.")
+                .setNegativeButton("Cancelar",(d,w)->readyUpdate=null)
+                .setPositiveButton("Abrir ajustes",(d,w)->{
+                    pendingPermission=true;
+                    if(!launch(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())))){pendingPermission=false;readyUpdate=null;toast("No se pudo abrir la autorización de Android.");}
+                }).setOnCancelListener(d->readyUpdate=null).show();
+            return;
+        }
+        pendingPermission=false;
+        Uri uri=Uri.parse("content://"+getPackageName()+".update/update.apk");
+        Intent intent=new Intent(Intent.ACTION_INSTALL_PACKAGE).setData(uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.setClipData(ClipData.newRawUri("Actualización Mi Gym",uri));
+        readyUpdate=null;
+        if(!launch(intent)){
+            Intent fallback=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            fallback.setClipData(ClipData.newRawUri("Actualización Mi Gym",uri));
+            if(!launch(fallback))toast("El instalador de Android no está disponible.");
+        }
+    }
+
     private long checkedAt=0L;
     private void checkUpdates(boolean manual){
         long now=android.os.SystemClock.elapsedRealtime();
-        if(updateRunning){if(manual)toast("Ya se está comprobando la versión.");return;}
+        if(updateRunning||installRunning){if(manual)toast("Ya se está comprobando la versión.");return;}
         if(!manual&&checkedAt!=0L&&now-checkedAt<900000L)return;
         checkedAt=now;updateRunning=true;
         if(manual)toast("Comprobando actualizaciones…");
@@ -100,12 +162,7 @@ public final class MainActivity extends Activity {
                 runOnUiThread(()->{
                     updateRunning=false;if(isFinishing()||isDestroyed())return;
                     if(r!=null&&isVersionNew(r)){
-                        new AlertDialog.Builder(this).setTitle("Mi Gym "+r.version+" disponible")
-                            .setMessage(r.notes+"\n\nLa instalación se realizará con Android. Tus datos permanecen en la aplicación.")
-                            .setNegativeButton("Más tarde",null)
-                            .setPositiveButton("Descargar APK",(d,w)->{
-                                if(!launch(new Intent(Intent.ACTION_VIEW,Uri.parse(r.url))))toast("No se pudo abrir la descarga.");
-                            }).show();
+                        offerInstall(r);
                     }else if(manual)toast("Ya tienes la última versión.");
                 });
             }catch(Exception e){runOnUiThread(()->{updateRunning=false;if(manual&&!isFinishing())toast("No se pudo comprobar. Revisa la conexión e inténtalo de nuevo.");});}
@@ -121,7 +178,18 @@ public final class MainActivity extends Activity {
             launch(i);
         }else toast("Avisos de actualización activados.");
     }
-    @Override protected void onResume(){super.onResume();try{checkUpdates(false);}catch(RuntimeException e){android.util.Log.w("MiGymUpdates","Foreground check unavailable",e);}}
+    @Override protected void onResume(){
+        super.onResume();resumed=true;
+        try{
+            if(readyUpdate!=null){openInstaller();return;}
+            boolean fromNotice=getIntent()!=null&&getIntent().getBooleanExtra("showUpdate",false);
+            if(fromNotice)getIntent().removeExtra("showUpdate");
+            checkUpdates(fromNotice);
+        }catch(RuntimeException e){android.util.Log.w("MiGymUpdates","Foreground check unavailable",e);}
+    }
+    @Override protected void onPause(){resumed=false;super.onPause();}
+    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(resumed&&intent.getBooleanExtra("showUpdate",false)){intent.removeExtra("showUpdate");checkUpdates(true);}}
+
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
         if(request==PICK){
@@ -194,5 +262,5 @@ public final class MainActivity extends Activity {
     @Override public void onBackPressed(){
         web.evaluateJavascript("(function(){const d=[...document.querySelectorAll('dialog[open]')].pop();if(d){if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();return true;}return false;})()",s->{if(!"true".equals(s))new AlertDialog.Builder(this).setMessage("¿Cerrar Mi Gym?").setNegativeButton("Continuar",null).setPositiveButton("Cerrar",(d,w)->finish()).show();});
     }
-    @Override protected void onDestroy(){synchronized(saveLock){closeOutput();}if(picker!=null){picker.onReceiveValue(null);picker=null;}if(web!=null){web.removeJavascriptInterface("AndroidPremium");web.destroy();}super.onDestroy();}
+    @Override protected void onDestroy(){if(installCancel!=null)installCancel.set(true);dismissInstallProgress();synchronized(saveLock){closeOutput();}if(picker!=null){picker.onReceiveValue(null);picker=null;}if(web!=null){web.removeJavascriptInterface("AndroidPremium");web.destroy();}super.onDestroy();}
 }

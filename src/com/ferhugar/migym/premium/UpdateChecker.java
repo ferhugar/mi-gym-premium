@@ -14,8 +14,8 @@ final class UpdateChecker {
     static final String CHANNEL="gym_updates";
     static final int JOB_ID=211;
     static final class Release {
-        final int code; final String version,notes,url;
-        Release(int c,String v,String n,String u){code=c;version=v;notes=n;url=u;}
+        final int code; final String version,notes,url,sha256;
+        Release(int c,String v,String n,String u,String h){code=c;version=v;notes=n;url=u;sha256=h;}
     }
     static int installedVersion(Context c){
         try{return c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionCode;}catch(Exception e){return 3;}
@@ -36,7 +36,9 @@ final class UpdateChecker {
             if(code<=0||!v.matches("[0-9]+(\\.[0-9]+){1,2}"))throw new IOException("Invalid version");
             String notes=j.optString("notes","Nueva versión disponible.");
             if(notes.length()>4000)notes=notes.substring(0,4000);
-            return new Release(code,v,notes,BASE+"Mi-Gym-Premium-Android-"+v+".apk");
+            String hash=j.optString("sha256","").trim().toLowerCase(java.util.Locale.ROOT);
+            if(!hash.isEmpty()&&!hash.matches("[0-9a-f]{64}"))throw new IOException("Invalid update checksum");
+            return new Release(code,v,notes,BASE+"Mi-Gym-Premium-Android-"+v+".apk",hash);
         }finally{conn.disconnect();}
     }
     static boolean schedule(Context c){
@@ -60,10 +62,10 @@ final class UpdateChecker {
         if(manager==null||!manager.areNotificationsEnabled())return;
         android.content.SharedPreferences prefs=c.getSharedPreferences("gym_updates",Context.MODE_PRIVATE);
         if(prefs.getInt("notified_code",0)>=r.code)return;
-        Intent launch=new Intent(c,MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        Intent launch=new Intent(c,MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("showUpdate",true);
         PendingIntent pi=PendingIntent.getActivity(c,0,launch,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         Notification n=new Notification.Builder(c,CHANNEL).setSmallIcon(android.R.drawable.stat_sys_download)
-                .setContentTitle("Mi Gym "+r.version+" disponible").setContentText("Abre Mi Gym para revisar y descargar la actualización.")
+                .setContentTitle("Mi Gym "+r.version+" disponible").setContentText("Abre Mi Gym para revisar e instalar la actualización.")
                 .setContentIntent(pi).setAutoCancel(true).build();
         manager.notify(221,n);prefs.edit().putInt("notified_code",r.code).apply();
     }
