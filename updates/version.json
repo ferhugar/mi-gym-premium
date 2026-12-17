@@ -1,6 +1,6 @@
 {
-  "versionCode": 11,
-  "versionName": "1.9",
-  "sha256": "fef468de1cdefefe9b3846f493056251b1f8818cc8505b850aa444809972abb6",
-  "notes": "151 ejercicios: press militar con mancuernas, face pull, extensión de tríceps elevada, búsquedas en inglés y español y referencias visuales específicas."
+  "versionCode": 12,
+  "versionName": "2.0",
+  "sha256": "bda03df5ee0b8ba9beaec402581d683367271ed8686a257e2e00ae75f1b9a98d",
+  "notes": "73 demostraciones animadas con muñeco, integradas sin conexión: reproducción, pausa, cámara lenta e inicio/final. Conserva los 151 ejercicios."
 }
