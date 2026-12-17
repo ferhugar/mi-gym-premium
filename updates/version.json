@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "2.0",
-  "sha256": "bda03df5ee0b8ba9beaec402581d683367271ed8686a257e2e00ae75f1b9a98d",
-  "notes": "73 demostraciones animadas con muñeco, integradas sin conexión: reproducción, pausa, cámara lenta e inicio/final. Conserva los 151 ejercicios."
+  "versionCode": 13,
+  "versionName": "2.1",
+  "sha256": "6eb61753c12bcc0efccfb7bfa6c860c99a0de21f9a096ba1bf0bbaade26daaf1",
+  "notes": "178 ejercicios, 38 de pecho y 91 demostraciones con muñeco. Nuevas variantes de press, aperturas en polea y flexiones, y miniaturas propias en la guía."
 }
