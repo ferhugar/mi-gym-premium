@@ -1,6 +1,6 @@
 {
-  "versionCode": 13,
-  "versionName": "2.1",
-  "sha256": "6eb61753c12bcc0efccfb7bfa6c860c99a0de21f9a096ba1bf0bbaade26daaf1",
-  "notes": "178 ejercicios, 38 de pecho y 91 demostraciones con muñeco. Nuevas variantes de press, aperturas en polea y flexiones, y miniaturas propias en la guía."
+  "versionCode": 14,
+  "versionName": "2.2",
+  "sha256": "cdb4680bd28f40575c27fd334b4c2add1567ffa4aab7a3634854740a2ee82fa3",
+  "notes": "214 ejercicios, nuevas variantes de pecho, espalda y trapecio; 113 demostraciones animadas. Filtros compartidos."
 }
