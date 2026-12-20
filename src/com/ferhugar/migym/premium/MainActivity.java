@@ -171,7 +171,7 @@ public final class MainActivity extends Activity {
                     updateRunning=false;if(isFinishing()||isDestroyed())return;
                     if(r!=null&&isVersionNew(r)){
                         offerInstall(r);
-                    }else if(manual)toast("Ya tienes la última versión.");
+                    }else if(manual)toast(r!=null&&r.code<UpdateChecker.installedVersion(this)?"Versión instalada: "+UpdateChecker.installedVersionName(this)+". El servidor informa de "+r.version+".":"Ya tienes la última versión ("+UpdateChecker.installedVersionName(this)+").");
                 });
             }catch(Exception e){runOnUiThread(()->{updateRunning=false;if(manual&&!isFinishing())toast("No se pudo comprobar. Revisa la conexión e inténtalo de nuevo.");});}
         },"gym-update").start();
@@ -228,6 +228,7 @@ public final class MainActivity extends Activity {
         out=null;zip=null;entryOpen=false;
     }
     public final class Bridge {
+        @JavascriptInterface public String installedVersionName(){return UpdateChecker.installedVersionName(MainActivity.this);}
         @JavascriptInterface public void checkUpdates(){runOnUiThread(()->MainActivity.this.checkUpdates(true));}
         @JavascriptInterface public void enableUpdateNotifications(){runOnUiThread(()->enableNotifications());}
         @JavascriptInterface public boolean beginSave(String name,String mime,boolean asZip){

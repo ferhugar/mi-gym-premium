@@ -20,9 +20,13 @@ final class UpdateChecker {
     static int installedVersion(Context c){
         try{return c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionCode;}catch(Exception e){return 3;}
     }
+    static String installedVersionName(Context c){
+        try{return c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionName;}catch(Exception e){return "No disponible";}
+    }
     static Release fetch(Context context) throws Exception {
-        HttpURLConnection conn=(HttpURLConnection)new URL(BASE+"version.json").openConnection();
+        HttpURLConnection conn=(HttpURLConnection)new URL(BASE+"version.json?check="+System.currentTimeMillis()).openConnection();
         conn.setConnectTimeout(6000);conn.setReadTimeout(6000);conn.setUseCaches(false);
+        conn.setRequestProperty("Cache-Control","no-cache");conn.setRequestProperty("Pragma","no-cache");
         conn.setInstanceFollowRedirects(false);conn.setRequestProperty("Accept","application/json");
         try{
             if(conn.getResponseCode()!=200)throw new IOException("Feed unavailable");
