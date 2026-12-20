@@ -1,6 +1,6 @@
 {
-  "versionCode": 32,
-  "versionName": "4.0",
-  "sha256": "74e2346e4d5b443840f9ca97b547fd1e1542214f8b41634629295fcf5544f3df",
-  "notes": "La versión mostrada ahora se lee desde Android. Consulta de actualización sin caché y mensajes más claros. Conserva el creador de rutinas corregido y los registros."
+  "versionCode": 33,
+  "versionName": "4.1",
+  "sha256": "d90754c05c3c84293721c9772a29b12ecb7bc07ffd9698651b16a0eb11b61504",
+  "notes": "El creador muestra las opciones solicitadas por grupo como alternativas de catálogo, separadas de la propuesta de entrenamiento. Conserva los registros."
 }
