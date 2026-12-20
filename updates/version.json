@@ -1,6 +1,6 @@
 {
-  "versionCode": 33,
-  "versionName": "4.1",
-  "sha256": "d90754c05c3c84293721c9772a29b12ecb7bc07ffd9698651b16a0eb11b61504",
-  "notes": "El creador muestra las opciones solicitadas por grupo como alternativas de catálogo, separadas de la propuesta de entrenamiento. Conserva los registros."
+  "versionCode": 34,
+  "versionName": "4.2",
+  "sha256": "a056b4cfbfdaf20132d141c0f50b0848e0c9bec374b27f4afbb46f9338e4b9e4",
+  "notes": "Hasta 10 alternativas del catálogo por grupo muscular, sin duplicados. Conserva los límites de la propuesta automática y los registros."
 }
