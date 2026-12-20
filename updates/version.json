@@ -1,6 +1,6 @@
 {
-  "versionCode": 29,
-  "versionName": "3.7",
-  "sha256": "7e441aa4d0f44f38163dfb014468029faa1dfaa9bb55f0551bb9d4a555f71079",
-  "notes": "Creador de rutinas: selección múltiple de grupos musculares, filtros combinados y propuestas sin duplicados. Conserva el catálogo y los registros."
+  "versionCode": 30,
+  "versionName": "3.8",
+  "sha256": "f9aab880dd194760e94f0f5c0370d9a9a07bed390296be61a9740da478eb2a17",
+  "notes": "Creador de rutinas: cantidad por grupo en la propuesta automática, total del plan y comprobación de límites sin duplicados. Conserva el catálogo y los registros."
 }
