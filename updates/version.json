@@ -1,6 +1,6 @@
 {
-  "versionCode": 35,
-  "versionName": "4.3",
-  "sha256": "bc880ae979f06205f4ba1abd0c99b64bb6de202632b9c203a79b57a16adff7b0",
-  "notes": "El número de versión de Inicio, menú lateral y Centro Premium muestra ahora la versión real instalada. Conserva todas las funciones y registros."
+  "versionCode": 36,
+  "versionName": "4.4",
+  "sha256": "4ff868dc9060c2ca281d8bb1203f29dfd997ce499248be96048132e4d65a1cc7",
+  "notes": "Nueva sesión: filtro por grupo muscular, búsqueda por nombre o material y contador de ejercicios. Conserva los entrenamientos guardados."
 }
