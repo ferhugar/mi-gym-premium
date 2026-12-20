@@ -1,6 +1,6 @@
 {
-  "versionCode": 34,
-  "versionName": "4.2",
-  "sha256": "a056b4cfbfdaf20132d141c0f50b0848e0c9bec374b27f4afbb46f9338e4b9e4",
-  "notes": "Hasta 10 alternativas del catálogo por grupo muscular, sin duplicados. Conserva los límites de la propuesta automática y los registros."
+  "versionCode": 35,
+  "versionName": "4.3",
+  "sha256": "bc880ae979f06205f4ba1abd0c99b64bb6de202632b9c203a79b57a16adff7b0",
+  "notes": "El número de versión de Inicio, menú lateral y Centro Premium muestra ahora la versión real instalada. Conserva todas las funciones y registros."
 }
