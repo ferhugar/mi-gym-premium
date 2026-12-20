@@ -1,6 +1,6 @@
 {
-  "versionCode": 30,
-  "versionName": "3.8",
-  "sha256": "f9aab880dd194760e94f0f5c0370d9a9a07bed390296be61a9740da478eb2a17",
-  "notes": "Creador de rutinas: cantidad por grupo en la propuesta automática, total del plan y comprobación de límites sin duplicados. Conserva el catálogo y los registros."
+  "versionCode": 31,
+  "versionName": "3.9",
+  "sha256": "8f14d854a1a8b7f42f9d08b71a056560cc296ad2ca60c5403aa5594782955f84",
+  "notes": "Corrige el bloqueo al generar con varios grupos. Respeta los filtros y muestra propuestas parciales con avisos si faltan ejercicios; mantiene el límite total y los registros."
 }
