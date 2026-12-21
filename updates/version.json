@@ -1,6 +1,6 @@
 {
-  "versionCode": 39,
-  "versionName": "4.7",
-  "sha256": "1106c341148c0581af413d20d72f388e0825ad06c7fdb527f6da40a37a6f7938",
-  "notes": "Apartados desplegables, ejercicios añadidos marcados en verde y control de duplicados. Conserva los registros."
+  "versionCode": 40,
+  "versionName": "4.8",
+  "sha256": "20e3df86209fe6cd871a9fa9aed78c29a0cfc5a0554e62ed08e056ed4ca68fa6",
+  "notes": "Dos toques rápidos para añadir un ejercicio en Nueva sesión, sin duplicados. Conserva los registros."
 }
