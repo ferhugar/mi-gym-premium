@@ -1,6 +1,6 @@
 {
-  "versionCode": 41,
-  "versionName": "4.9",
-  "sha256": "34c11db97383bdaa99566ee0b6f9c3dfbeade1624b828e69c66fa9bc5530f444",
-  "notes": "Iniciar sesión, pendientes y completados, finalizar y guardar. Incluye doble toque y conserva los registros."
+  "versionCode": 42,
+  "versionName": "5.0",
+  "sha256": "eee32c2ab7707793876107e56537dfa834369e343502e665b2715faf89c46f4c",
+  "notes": "Pulsación larga para consultar la explicación y animación antes y durante la sesión. Conserva los registros."
 }
