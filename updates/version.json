@@ -1,6 +1,6 @@
 {
-  "versionCode": 40,
-  "versionName": "4.8",
-  "sha256": "20e3df86209fe6cd871a9fa9aed78c29a0cfc5a0554e62ed08e056ed4ca68fa6",
-  "notes": "Dos toques rápidos para añadir un ejercicio en Nueva sesión, sin duplicados. Conserva los registros."
+  "versionCode": 41,
+  "versionName": "4.9",
+  "sha256": "34c11db97383bdaa99566ee0b6f9c3dfbeade1624b828e69c66fa9bc5530f444",
+  "notes": "Iniciar sesión, pendientes y completados, finalizar y guardar. Incluye doble toque y conserva los registros."
 }
