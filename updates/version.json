@@ -1,6 +1,6 @@
 {
-  "versionCode": 38,
-  "versionName": "4.6",
-  "sha256": "ceed63677aeebd5c0abe8463e485698c851e035948a2fa52d90365eae42befc1",
-  "notes": "Miniaturas en las 359 fichas, selección ilustrada en Nueva sesión y creador. Conserva los registros."
+  "versionCode": 39,
+  "versionName": "4.7",
+  "sha256": "1106c341148c0581af413d20d72f388e0825ad06c7fdb527f6da40a37a6f7938",
+  "notes": "Apartados desplegables, ejercicios añadidos marcados en verde y control de duplicados. Conserva los registros."
 }
