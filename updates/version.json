@@ -1,6 +1,6 @@
 {
-  "versionCode": 44,
-  "versionName": "5.2",
-  "sha256": "edf73fb82789996528b5fadea7296cdc8ff7a6a03034e709d5c08739dd668af0",
-  "notes": "Registro específico de cardio: duración activa, tiempo total, desnivel e inclinación. Conserva los registros y ejercicios de fuerza."
+  "versionCode": 45,
+  "versionName": "5.3",
+  "sha256": "2e2f0c78e1d937d49c801a0551dec32117e9143c10dae57a60ee868903b04cad",
+  "notes": "43 nuevas fichas de glúteos y movimientos relacionados; 433 ejercicios en total. Miniaturas y descripciones, conserva registros de fuerza y cardio."
 }
