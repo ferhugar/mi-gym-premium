@@ -1,6 +1,6 @@
 {
-  "versionCode": 37,
-  "versionName": "4.5",
-  "sha256": "2b10e753d6331931926662ee82532c9c40aaf9ce573b21531df351faa3dd1e47",
-  "notes": "Vista previa de ejercicios en el creador y Nueva sesión. Conserva los registros."
+  "versionCode": 38,
+  "versionName": "4.6",
+  "sha256": "ceed63677aeebd5c0abe8463e485698c851e035948a2fa52d90365eae42befc1",
+  "notes": "Miniaturas en las 359 fichas, selección ilustrada en Nueva sesión y creador. Conserva los registros."
 }
