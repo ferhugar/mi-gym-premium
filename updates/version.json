@@ -1,6 +1,6 @@
 {
-  "versionCode": 43,
-  "versionName": "5.1",
-  "sha256": "7ed20fc553f0e3f925ba82ed72868c0dd475e24af44c9ccbc381c14de484173d",
-  "notes": "31 nuevas fichas de antebrazos, ilustraciones propias de la zona muscular y 390 ejercicios en total. Conserva los registros."
+  "versionCode": 44,
+  "versionName": "5.2",
+  "sha256": "edf73fb82789996528b5fadea7296cdc8ff7a6a03034e709d5c08739dd668af0",
+  "notes": "Registro específico de cardio: duración activa, tiempo total, desnivel e inclinación. Conserva los registros y ejercicios de fuerza."
 }
